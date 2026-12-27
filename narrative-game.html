@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9dfcb">
+  <title>对外叙事手册</title>
+  <script src="story/preview.js" defer></script>
+  <script src="narrative.js" defer></script>
+  <script src="app.js" defer></script>
+  <link rel="stylesheet" crossorigin href="./assets/narrative-game-WUasIoKx.css">
+</head>
+<body>
+  <main>
+    <section id="home" class="view home archive-cover" aria-labelledby="cover-title">
+      <div class="cover-quotes" aria-hidden="true">
+        <span>一则消息离开港口之后，还会是谁的故事？</span>
+        <span>报纸、广播与人心</span>
+        <span>版面之外还有谁的声音？</span>
+        <span>谁在定义中国？</span>
+      </div>
+      <div class="menu-collage art-image" aria-hidden="true">
+        <img class="menu-harbor" src="./assets/menu-harbor-BZ7yJ28h.png" alt="" fetchpriority="high">
+        <img class="menu-news" src="./assets/newspaper-CR46SCUm.png" alt="">
+        <img class="menu-map" src="./assets/map-DKW7PjcA.png" alt="">
+        <img class="menu-notebook" src="./assets/notebook-DlF_LntL.png" alt="">
+        <img class="menu-quill" src="./assets/quill-DCsPh46v.png" alt="">
+      </div>
+      <div class="menu-title">
+        <p class="cover-kicker">互动档案 · 历史叙事游戏</p>
+        <span class="menu-seal" aria-hidden="true">叙事档案</span>
+        <h1 id="cover-title" tabindex="-1">对外叙事手册</h1>
+        <p class="menu-subtitle">—— 一部关于国家、他人与新闻的学习记录 ——</p>
+        <div class="ticker">
+          <span class="ticker-label">报刊摘句</span>
+          <div class="ticker-window" aria-hidden="true"><div class="ticker-track">
+            <span>谁在定义中国？　 ·　 报纸、广播与人心　 ·　 版面之外还有谁的声音？　 ·　 </span><span>谁在定义中国？　 ·　 报纸、广播与人心　 ·　 版面之外还有谁的声音？　 ·　 </span>
+          </div></div>
+          <span class="sr-only">谁在定义中国？报纸、广播与人心。版面之外还有谁的声音？</span>
+          <button id="ticker-toggle" class="text-button" aria-label="暂停滚动">Ⅱ</button>
+        </div>
+      </div>
+      <nav class="menu-paper" aria-label="主菜单">
+        <img class="menu-clip" src="./assets/clip-CFXR2uwB.png" alt="">
+        <a class="menu-start" href="#read">开始阅读 <span aria-hidden="true">→</span></a>
+        <button id="resume" disabled aria-describedby="resume-note">继续阅读</button>
+        <span id="resume-note" class="sr-only">尚无书签</span>
+        <a href="#archive">档案与时间线</a>
+        <button data-dialog="sources">资料来源</button>
+        <button data-dialog="settings">设置</button>
+      </nav>
+    </section>
+    <section id="game" class="game-root" hidden aria-label="互动叙事"></section>
+  </main>
+  <dialog id="overlay" aria-labelledby="overlay-title"></dialog>
+  <div class="game-transition" id="game-transition" aria-hidden="true" hidden></div>
+</body>
+</html>
