@@ -98,3 +98,27 @@
 .v51-settings-footer .v42-button{font-size:1.05cqw;padding:.65cqw 1.4cqw}
 .reduced .v51-toggle-track,.reduced .v51-toggle-track::after{transition:none}
 @media(prefers-reduced-motion:reduce){.v51-toggle-track,.v51-toggle-track::after{transition:none}}
+
+/* V5.2 — original print illustrations. Decorative artwork never intercepts controls. */
+.v52-art{display:block;object-fit:contain;pointer-events:none;min-width:0;user-select:none}
+.v52-scene{margin:0;min-width:0;display:flex;flex-direction:column;gap:.45cqw;align-items:stretch}
+.v52-scene .v42-cover-art{object-fit:contain;background:#e6d4b2;height:min(35cqw,65dvh);padding:.35cqw}
+.v52-scene figcaption{font-size:clamp(10px,.82cqw,15px);color:#63594a;text-align:right}
+.v51-tutorial-art .v52-art{mix-blend-mode:normal;object-position:center;padding:.6cqw}
+.v52-settings-heading,.v52-faction-heading,.v52-heading-art{display:flex;align-items:center;justify-content:space-between;gap:1cqw}
+.v52-settings-heading>.v52-art{height:2.25cqw;width:4.7cqw;flex:none}
+.v52-faction-heading>.v52-art{height:4.1cqw;width:7.5cqw;flex:none}
+.v52-heading-art>.v52-art{height:3.2cqw;width:6.3cqw;flex:none}
+.v52-rule-art{display:flex;align-items:center;justify-content:center;gap:1.7cqw;min-height:0;flex:1;overflow:hidden}
+.v52-rule-art>.v52-art{width:min(27cqw,32%);height:min(22cqw,40dvh);max-height:100%}
+.v52-result-art{width:4.3cqw;height:3.1cqw;flex:none}
+.v52-feedback-art{width:100%;height:7cqw;margin:.3cqw auto 0}
+.v52-ending-art{float:right;width:min(24cqw,32%);height:min(22cqw,40dvh);margin:0 0 .7cqw 1.2cqw}
+@media (max-width:600px){
+ .v52-scene .v42-cover-art{height:min(42cqw,40dvh)}
+ .v52-heading-art>.v52-art,.v52-faction-heading>.v52-art{height:5cqw}
+ .v52-feedback-art{height:8cqw}
+ .v52-ending-art{width:28%;height:25cqw}
+}
+
+.v52-rule-art[hidden]{display:none}
