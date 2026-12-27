@@ -1,0 +1,61 @@
+{
+  "propagandist": {
+    "name": "宣传记者",
+    "hp": 270,
+    "armor": [
+      0,
+      0,
+      0
+    ],
+    "speed": 3,
+    "damage": 30,
+    "breach": 10
+  },
+  "agent": {
+    "name": "秘密代理人",
+    "hp": 200,
+    "armor": [
+      360,
+      460,
+      560
+    ],
+    "speed": 4.2,
+    "damage": 40,
+    "breach": 25
+  },
+  "coordinator": {
+    "name": "舆论水军",
+    "hp": [
+      400,
+      400,
+      500
+    ],
+    "armor": [
+      0,
+      0,
+      0
+    ],
+    "speed": 3,
+    "damage": 25,
+    "breach": 10,
+    "summonTime": 15,
+    "childHp": 150,
+    "childBreach": 5
+  },
+  "algorithm": {
+    "name": "算法平台",
+    "hp": 500,
+    "armor": [
+      0,
+      0,
+      0
+    ],
+    "speed": 5.4,
+    "damage": 15,
+    "breach": 30,
+    "range": 1.5,
+    "rows": 1,
+    "speedBoost": 0.3,
+    "damageBoost": 0.25
+  }
+}

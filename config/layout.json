@@ -1,0 +1,29 @@
+{
+  "board": {
+    "x": 167,
+    "y": 163,
+    "width": 1576,
+    "height": 661,
+    "opacity": 1,
+    "fontSize": 26,
+    "color": "#30251d"
+  },
+  "cards": {
+    "x": 98,
+    "y": 843,
+    "width": 1682,
+    "height": 225,
+    "opacity": 1,
+    "fontSize": 25,
+    "color": "#30251d"
+  },
+  "hud": {
+    "x": 52,
+    "y": 23,
+    "width": 1836,
+    "height": 88,
+    "opacity": 1,
+    "fontSize": 32,
+    "color": "#30251d"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "library": {
+    "name": "图书馆",
+    "cost": 50,
+    "hp": 300,
+    "cooldown": 7.5,
+    "first": 7,
+    "interval": 24,
+    "resource": 25
+  },
+  "press": {
+    "name": "报社",
+    "cost": 100,
+    "hp": 300,
+    "cooldown": 7.5,
+    "damage": 20,
+    "interval": 1.5
+  },
+  "government": {
+    "name": "政府",
+    "cost": 150,
+    "hp": 300,
+    "cooldown": 7.5,
+    "interval": 42,
+    "agentRange": 2,
+    "range": 0.7
+  },
+  "school": {
+    "name": "学校",
+    "cost": 175,
+    "hp": 300,
+    "cooldown": 7.5,
+    "damage": 20,
+    "interval": 1.5,
+    "slow": 0.5,
+    "duration": 3
+  },
+  "president": {
+    "name": "总统",
+    "cost": 150,
+    "hp": 0,
+    "cooldown": 50,
+    "damage": 1800,
+    "range": 1.5,
+    "rows": 1
+  }
+}

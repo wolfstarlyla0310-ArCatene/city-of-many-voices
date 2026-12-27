@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "name": "定义权的形成",
+    "era": "1823年门罗宣言",
+    "resource": 250,
+    "interval": 8,
+    "income": 25,
+    "autonomy": 100,
+    "waveCount": 3,
+    "count": 18,
+    "duration": 180,
+    "weights": [
+      80,
+      20
+    ],
+    "units": [
+      "library",
+      "press",
+      "government"
+    ],
+    "enemies": [
+      "propagandist",
+      "agent"
+    ],
+    "unlock": 0,
+    "background": "stage1"
+  },
+  {
+    "id": 2,
+    "name": "传播的组织化",
+    "era": "1947—1977年冷战传播",
+    "resource": 400,
+    "interval": 6,
+    "income": 25,
+    "autonomy": 100,
+    "waveCount": 4,
+    "count": 26,
+    "duration": 240,
+    "weights": [
+      55,
+      28,
+      17
+    ],
+    "units": [
+      "library",
+      "press",
+      "government",
+      "school"
+    ],
+    "enemies": [
+      "propagandist",
+      "agent",
+      "coordinator"
+    ],
+    "unlock": 1,
+    "background": "stage2"
+  },
+  {
+    "id": 3,
+    "name": "传播的技术化",
+    "era": "2017—2022年数字传播",
+    "resource": 500,
+    "interval": 6,
+    "income": 25,
+    "autonomy": 100,
+    "waveCount": 5,
+    "count": 40,
+    "duration": 300,
+    "weights": [
+      42,
+      26,
+      20,
+      12
+    ],
+    "units": [
+      "library",
+      "press",
+      "government",
+      "school",
+      "president"
+    ],
+    "enemies": [
+      "propagandist",
+      "agent",
+      "coordinator",
+      "algorithm"
+    ],
+    "unlock": 2,
+    "background": "stage3"
+  }
+]

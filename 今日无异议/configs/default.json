@@ -1,0 +1,1347 @@
+{
+  "version": "1.0.0",
+  "global": {
+    "rounds": 6,
+    "handSize": 5,
+    "keep": 2,
+    "revealRound": 3,
+    "investigateCost": 3,
+    "reportCost": 1,
+    "correctCost": 2,
+    "investigateLimit": 3,
+    "correctLimit": 2,
+    "latePenalty": 2,
+    "finalThreshold": 32
+  },
+  "resources": {
+    "budget": {
+      "initial": 5,
+      "min": 0,
+      "max": 999
+    },
+    "performance": {
+      "initial": 0,
+      "min": 0,
+      "max": 999
+    },
+    "transparency": {
+      "initial": 12,
+      "min": 0,
+      "max": 24
+    },
+    "autonomy": {
+      "initial": 12,
+      "min": 0,
+      "max": 24
+    }
+  },
+  "cards": [
+    {
+      "id": "verify",
+      "name": "信源核查",
+      "type": "通用",
+      "cost": 1,
+      "description": "核查来源，建立可信状态。",
+      "image": "images/card-verify.svg",
+      "repeatable": false,
+      "perRound": 1,
+      "perGame": 99,
+      "categories": [],
+      "conditions": {
+        "all": []
+      },
+      "effects": [
+        {
+          "type": "flag",
+          "id": "verified"
+        }
+      ]
+    },
+    {
+      "id": "interview",
+      "name": "居民采访",
+      "type": "调查",
+      "cost": 2,
+      "description": "获取居民资料。",
+      "image": "images/card-interview.svg",
+      "repeatable": false,
+      "perRound": 1,
+      "perGame": 99,
+      "categories": [],
+      "conditions": {
+        "all": []
+      },
+      "effects": [
+        {
+          "type": "evidence",
+          "selector": "interview"
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "name": "补充调查",
+      "type": "调查",
+      "cost": 2,
+      "description": "获取事件的独立资料。",
+      "image": "images/card-research.svg",
+      "repeatable": false,
+      "perRound": 1,
+      "perGame": 99,
+      "categories": [],
+      "conditions": {
+        "all": []
+      },
+      "effects": [
+        {
+          "type": "evidence",
+          "selector": "research"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "name": "编辑复核",
+      "type": "通用",
+      "cost": 1,
+      "description": "建立编辑复核状态。",
+      "image": "images/card-review.svg",
+      "repeatable": false,
+      "perRound": 1,
+      "perGame": 99,
+      "categories": [],
+      "conditions": {
+        "all": []
+      },
+      "effects": [
+        {
+          "type": "flag",
+          "id": "reviewed"
+        }
+      ]
+    },
+    {
+      "id": "extend",
+      "name": "申请延期",
+      "type": "支援",
+      "cost": 1,
+      "description": "延长当前任务一回合。",
+      "image": "images/card-extend.svg",
+      "repeatable": false,
+      "perRound": 1,
+      "perGame": 99,
+      "categories": [],
+      "conditions": {
+        "all": []
+      },
+      "effects": [
+        {
+          "type": "extend",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "coop",
+      "name": "部门协作",
+      "type": "支援",
+      "cost": 0,
+      "description": "下一次专业调查费用减少1。",
+      "image": "images/card-coop.svg",
+      "repeatable": false,
+      "perRound": 1,
+      "perGame": 99,
+      "categories": [],
+      "conditions": {
+        "all": []
+      },
+      "effects": [
+        {
+          "type": "discount",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "submit",
+      "name": "结项专员",
+      "type": "支援",
+      "cost": 0,
+      "description": "下一份报道免提交费。",
+      "image": "images/card-submit.svg",
+      "repeatable": false,
+      "perRound": 1,
+      "perGame": 99,
+      "categories": [],
+      "conditions": {
+        "all": []
+      },
+      "effects": [
+        {
+          "type": "waiveReport",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "correct",
+      "name": "更正报道",
+      "type": "补救",
+      "cost": 1,
+      "description": "处理已经到期的补救事件。",
+      "image": "images/card-correct.svg",
+      "repeatable": false,
+      "perRound": 1,
+      "perGame": 99,
+      "categories": [],
+      "conditions": {
+        "all": []
+      },
+      "effects": [
+        {
+          "type": "remedy"
+        }
+      ]
+    },
+    {
+      "id": "policy",
+      "name": "政策研究",
+      "type": "政治",
+      "cost": 2,
+      "description": "获取政策及管理资料。",
+      "image": "images/card-policy.svg",
+      "repeatable": false,
+      "perRound": 1,
+      "perGame": 99,
+      "categories": [],
+      "conditions": {
+        "all": []
+      },
+      "effects": [
+        {
+          "type": "evidence",
+          "selector": "policy"
+        }
+      ]
+    },
+    {
+      "id": "audit",
+      "name": "财务审计",
+      "type": "经济",
+      "cost": 2,
+      "description": "获取经济与资金记录。",
+      "image": "images/card-audit.svg",
+      "repeatable": false,
+      "perRound": 1,
+      "perGame": 99,
+      "categories": [],
+      "conditions": {
+        "all": []
+      },
+      "effects": [
+        {
+          "type": "evidence",
+          "selector": "audit"
+        }
+      ]
+    },
+    {
+      "id": "expert",
+      "name": "专家鉴定",
+      "type": "科技",
+      "cost": 2,
+      "description": "获取专业鉴定资料。",
+      "image": "images/card-expert.svg",
+      "repeatable": false,
+      "perRound": 1,
+      "perGame": 99,
+      "categories": [],
+      "conditions": {
+        "all": []
+      },
+      "effects": [
+        {
+          "type": "evidence",
+          "selector": "expert"
+        }
+      ]
+    },
+    {
+      "id": "intel",
+      "name": "独立情报核查",
+      "type": "军事",
+      "cost": 2,
+      "description": "获取安全核查资料。",
+      "image": "images/card-intel.svg",
+      "repeatable": false,
+      "perRound": 1,
+      "perGame": 99,
+      "categories": [],
+      "conditions": {
+        "all": []
+      },
+      "effects": [
+        {
+          "type": "evidence",
+          "selector": "intel"
+        }
+      ]
+    },
+    {
+      "id": "fund",
+      "name": "专项经费",
+      "type": "支援",
+      "cost": 0,
+      "description": "获得额外3点经费。",
+      "image": "images/card-fund.svg",
+      "repeatable": false,
+      "perRound": 1,
+      "perGame": 99,
+      "categories": [],
+      "conditions": {
+        "all": []
+      },
+      "effects": [
+        {
+          "type": "resource",
+          "target": "budget",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "name": "独立调查组",
+      "type": "调查",
+      "cost": 1,
+      "description": "获得任意未取得资料。",
+      "image": "images/card-team.svg",
+      "repeatable": false,
+      "perRound": 1,
+      "perGame": 99,
+      "categories": [],
+      "conditions": {
+        "all": []
+      },
+      "effects": [
+        {
+          "type": "evidence",
+          "selector": "any"
+        }
+      ]
+    },
+    {
+      "id": "meeting",
+      "name": "协调会议",
+      "type": "支援",
+      "cost": 0,
+      "description": "延长当前任务一回合。",
+      "image": "images/card-meeting.svg",
+      "repeatable": false,
+      "perRound": 1,
+      "perGame": 99,
+      "categories": [],
+      "conditions": {
+        "all": []
+      },
+      "effects": [
+        {
+          "type": "extend",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "dispatch",
+      "name": "资源调度",
+      "type": "支援",
+      "cost": 0,
+      "description": "下一次专业调查减少2点费用。",
+      "image": "images/card-dispatch.svg",
+      "repeatable": false,
+      "perRound": 1,
+      "perGame": 99,
+      "categories": [],
+      "conditions": {
+        "all": []
+      },
+      "effects": [
+        {
+          "type": "discount",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "internal",
+      "name": "内部审计",
+      "type": "调查",
+      "cost": 1,
+      "description": "取得任意未取得资料。",
+      "image": "images/card-internal.svg",
+      "repeatable": false,
+      "perRound": 1,
+      "perGame": 99,
+      "categories": [],
+      "conditions": {
+        "all": []
+      },
+      "effects": [
+        {
+          "type": "evidence",
+          "selector": "any"
+        }
+      ]
+    },
+    {
+      "id": "protect",
+      "name": "编辑保障",
+      "type": "支援",
+      "cost": 0,
+      "description": "免除一次逾期罚分。",
+      "image": "images/card-protect.svg",
+      "repeatable": false,
+      "perRound": 1,
+      "perGame": 99,
+      "categories": [],
+      "conditions": {
+        "all": []
+      },
+      "effects": [
+        {
+          "type": "waivePenalty",
+          "amount": 1
+        }
+      ]
+    }
+  ],
+  "deck": [
+    {
+      "id": "verify",
+      "count": 1
+    },
+    {
+      "id": "interview",
+      "count": 1
+    },
+    {
+      "id": "research",
+      "count": 1
+    },
+    {
+      "id": "review",
+      "count": 1
+    },
+    {
+      "id": "extend",
+      "count": 1
+    },
+    {
+      "id": "coop",
+      "count": 1
+    },
+    {
+      "id": "submit",
+      "count": 1
+    },
+    {
+      "id": "correct",
+      "count": 1
+    },
+    {
+      "id": "policy",
+      "count": 1
+    },
+    {
+      "id": "audit",
+      "count": 1
+    },
+    {
+      "id": "expert",
+      "count": 1
+    },
+    {
+      "id": "intel",
+      "count": 1
+    }
+  ],
+  "jobs": [
+    {
+      "id": "editor",
+      "name": "新闻编辑",
+      "round": 0,
+      "threshold": 0,
+      "budget": 4,
+      "rewards": []
+    },
+    {
+      "id": "supervisor",
+      "name": "部门主管",
+      "round": 2,
+      "threshold": 10,
+      "budget": 5,
+      "rewards": [
+        "fund",
+        "team",
+        "meeting"
+      ]
+    },
+    {
+      "id": "director",
+      "name": "部门负责人",
+      "round": 4,
+      "threshold": 22,
+      "budget": 6,
+      "rewards": [
+        "dispatch",
+        "internal",
+        "protect"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "recession",
+      "name": "衰退中的城市",
+      "category": "经济",
+      "round": 1,
+      "deadline": 1,
+      "background": "街区商店接连停业，工人等待新的工作机会。机构要求你提交一份经济情况简报。",
+      "task": "在截止期限前提交一份合规报道。",
+      "image": "images/event-1.webp",
+      "initialEvidence": [],
+      "evidence": [
+        {
+          "id": "fiscal",
+          "name": "财政调查",
+          "card": "audit",
+          "description": "市政财务记录显示税收与就业同步下滑。"
+        },
+        {
+          "id": "resident",
+          "name": "居民生活记录",
+          "card": "interview",
+          "description": "家庭开支受到失业和物价双重影响。"
+        },
+        {
+          "id": "research1",
+          "name": "独立研究",
+          "card": "research",
+          "description": "研究指出多个因素共同作用。"
+        }
+      ],
+      "reports": [
+        {
+          "id": "r1a",
+          "name": "阶段性报告",
+          "condition": {
+            "all": []
+          },
+          "changes": {
+            "performance": 4,
+            "transparency": 0,
+            "autonomy": 0,
+            "budget": 0
+          },
+          "title": "城市经济进入调整期",
+          "body": "报告记录近期就业变化，尚待后续资料。",
+          "feedback": "编辑部已收录本期报道。",
+          "delay": 0,
+          "delayedChanges": {
+            "performance": 0,
+            "transparency": 0,
+            "autonomy": 0,
+            "budget": 0
+          }
+        },
+        {
+          "id": "r1b",
+          "name": "多因素调查",
+          "condition": {
+            "any": [
+              {
+                "evidence": "fiscal"
+              },
+              {
+                "evidence": "research1"
+              }
+            ]
+          },
+          "changes": {
+            "performance": 6,
+            "transparency": 1,
+            "autonomy": 1,
+            "budget": 0
+          },
+          "title": "衰退背后的多个因素",
+          "body": "财政与独立研究揭示就业压力的多重成因。",
+          "feedback": "编辑部已收录本期报道。",
+          "delay": 0,
+          "delayedChanges": {
+            "performance": 0,
+            "transparency": 0,
+            "autonomy": 0,
+            "budget": 0
+          }
+        },
+        {
+          "id": "r1c",
+          "name": "民生专题",
+          "condition": {
+            "all": [
+              {
+                "evidence": "resident"
+              },
+              {
+                "any": [
+                  {
+                    "evidence": "fiscal"
+                  },
+                  {
+                    "evidence": "research1"
+                  }
+                ]
+              }
+            ]
+          },
+          "changes": {
+            "performance": 6,
+            "transparency": 2,
+            "autonomy": 1,
+            "budget": 0
+          },
+          "title": "当工作机会消失之后",
+          "body": "居民采访与经济资料共同呈现衰退对家庭的影响。",
+          "feedback": "编辑部已收录本期报道。",
+          "delay": 0,
+          "delayedChanges": {
+            "performance": 0,
+            "transparency": 0,
+            "autonomy": 0,
+            "budget": 0
+          }
+        }
+      ],
+      "source": "虚构教学案例，所有机构、人物及数据为游戏设定。",
+      "fiction": "本事件为虚构案例，不代表现实预测。",
+      "remedy": {
+        "id": "recession-remedy",
+        "name": "补充公开与更正",
+        "cost": 2,
+        "delay": 1,
+        "changes": {
+          "performance": 0,
+          "transparency": 1,
+          "autonomy": 1,
+          "budget": 0
+        },
+        "description": "补充尚未呈现的事实。"
+      }
+    },
+    {
+      "id": "security",
+      "name": "安全的边界",
+      "category": "科技",
+      "round": 2,
+      "deadline": 2,
+      "background": "一种外国科技产品引起安全争议。编辑部需要整理技术与政策材料。",
+      "task": "在截止期限前提交一份合规报道。",
+      "image": "images/event-2.webp",
+      "initialEvidence": [],
+      "evidence": [
+        {
+          "id": "expert2",
+          "name": "专家鉴定",
+          "card": "expert",
+          "description": "独立技术评估区分已证实风险与推测。"
+        },
+        {
+          "id": "response",
+          "name": "企业回应",
+          "card": "interview",
+          "description": "企业提交了技术回应与检测记录。"
+        },
+        {
+          "id": "policy2",
+          "name": "政策背景",
+          "card": "policy",
+          "description": "政策材料显示安全审查的制度背景。"
+        }
+      ],
+      "reports": [
+        {
+          "id": "r2a",
+          "name": "政策说明",
+          "condition": {
+            "all": []
+          },
+          "changes": {
+            "performance": 4,
+            "transparency": 0,
+            "autonomy": 0,
+            "budget": 0
+          },
+          "title": "安全审查启动",
+          "body": "机构公布审查的基本范围。",
+          "feedback": "编辑部已收录本期报道。",
+          "delay": 0,
+          "delayedChanges": {
+            "performance": 0,
+            "transparency": 0,
+            "autonomy": 0,
+            "budget": 0
+          }
+        },
+        {
+          "id": "r2b",
+          "name": "技术风险评估",
+          "condition": {
+            "all": [
+              {
+                "evidence": "expert2"
+              }
+            ]
+          },
+          "changes": {
+            "performance": 6,
+            "transparency": 1,
+            "autonomy": 2,
+            "budget": 0
+          },
+          "title": "风险需要验证",
+          "body": "专家评估指出证据与未确定问题。",
+          "feedback": "编辑部已收录本期报道。",
+          "delay": 0,
+          "delayedChanges": {
+            "performance": 0,
+            "transparency": 0,
+            "autonomy": 0,
+            "budget": 0
+          }
+        },
+        {
+          "id": "r2c",
+          "name": "综合调查",
+          "condition": {
+            "all": [
+              {
+                "evidence": "expert2"
+              },
+              {
+                "any": [
+                  {
+                    "evidence": "response"
+                  },
+                  {
+                    "evidence": "policy2"
+                  }
+                ]
+              }
+            ]
+          },
+          "changes": {
+            "performance": 6,
+            "transparency": 2,
+            "autonomy": 2,
+            "budget": 0
+          },
+          "title": "技术与制度之间",
+          "body": "综合材料呈现争议的多重背景。",
+          "feedback": "编辑部已收录本期报道。",
+          "delay": 0,
+          "delayedChanges": {
+            "performance": 0,
+            "transparency": 0,
+            "autonomy": 0,
+            "budget": 0
+          }
+        }
+      ],
+      "source": "虚构教学案例，所有机构、人物及数据为游戏设定。",
+      "fiction": "本事件为虚构案例，不代表现实预测。",
+      "remedy": {
+        "id": "security-remedy",
+        "name": "补充公开与更正",
+        "cost": 2,
+        "delay": 1,
+        "changes": {
+          "performance": 0,
+          "transparency": 1,
+          "autonomy": 1,
+          "budget": 0
+        },
+        "description": "补充尚未呈现的事实。"
+      }
+    },
+    {
+      "id": "funding",
+      "name": "自由的资助者",
+      "category": "政治",
+      "round": 3,
+      "deadline": 3,
+      "background": "一家新闻机构接受外部资助，编辑独立性受到质疑。",
+      "task": "在截止期限前提交一份合规报道。",
+      "image": "images/event-3.webp",
+      "initialEvidence": [],
+      "evidence": [
+        {
+          "id": "funds",
+          "name": "资金记录",
+          "card": "audit",
+          "description": "账目列出拨款来源及用途。"
+        },
+        {
+          "id": "management",
+          "name": "管理文件",
+          "card": "policy",
+          "description": "文件记录编辑与管理的权限边界。"
+        },
+        {
+          "id": "research3",
+          "name": "独立调查",
+          "card": "research",
+          "description": "调查发现资助与编辑决策存在复杂关系。"
+        }
+      ],
+      "reports": [
+        {
+          "id": "r3a",
+          "name": "行政结项",
+          "condition": {
+            "all": []
+          },
+          "changes": {
+            "performance": 6,
+            "transparency": -2,
+            "autonomy": 0,
+            "budget": 0
+          },
+          "title": "资助项目通过审核",
+          "body": "简报确认机构完成了行政流程。",
+          "feedback": "编辑部已收录本期报道。",
+          "delay": 0,
+          "delayedChanges": {
+            "performance": 0,
+            "transparency": 0,
+            "autonomy": 0,
+            "budget": 0
+          }
+        },
+        {
+          "id": "r3b",
+          "name": "保留意见",
+          "condition": {
+            "all": []
+          },
+          "changes": {
+            "performance": 3,
+            "transparency": 0,
+            "autonomy": 1,
+            "budget": 0
+          },
+          "title": "独立性仍有待说明",
+          "body": "报道披露目前尚未解决的疑问。",
+          "feedback": "编辑部已收录本期报道。",
+          "delay": 0,
+          "delayedChanges": {
+            "performance": 0,
+            "transparency": 0,
+            "autonomy": 0,
+            "budget": 0
+          }
+        },
+        {
+          "id": "r3c",
+          "name": "独立调查",
+          "condition": {
+            "all": [
+              {
+                "evidence": "funds"
+              },
+              {
+                "evidence": "management"
+              }
+            ]
+          },
+          "changes": {
+            "performance": 3,
+            "transparency": 2,
+            "autonomy": 1,
+            "budget": 0
+          },
+          "title": "资金与编辑权",
+          "body": "公开记录并呈现管理框架。",
+          "feedback": "编辑部已收录本期报道。",
+          "delay": 0,
+          "delayedChanges": {
+            "performance": 0,
+            "transparency": 0,
+            "autonomy": 0,
+            "budget": 0
+          }
+        }
+      ],
+      "source": "虚构教学案例，所有机构、人物及数据为游戏设定。",
+      "fiction": "本事件为虚构案例，不代表现实预测。",
+      "remedy": {
+        "id": "funding-remedy",
+        "name": "补充公开与更正",
+        "cost": 2,
+        "delay": 1,
+        "changes": {
+          "performance": 0,
+          "transparency": 1,
+          "autonomy": 1,
+          "budget": 0
+        },
+        "description": "补充尚未呈现的事实。"
+      }
+    },
+    {
+      "id": "war",
+      "name": "战争之前",
+      "category": "军事",
+      "round": 4,
+      "deadline": 4,
+      "background": "一项危险武器指控引发争议，现有调查资料存在分歧。",
+      "task": "在截止期限前提交一份合规报道。",
+      "image": "images/event-4.webp",
+      "initialEvidence": [],
+      "evidence": [
+        {
+          "id": "intel4",
+          "name": "独立核查",
+          "card": "intel",
+          "description": "独立渠道未能证实部分指控。"
+        },
+        {
+          "id": "expert4",
+          "name": "专业评估",
+          "card": "expert",
+          "description": "专业人员指出证据链尚不完整。"
+        },
+        {
+          "id": "policy4",
+          "name": "政策档案",
+          "card": "policy",
+          "description": "档案记录公众讨论的背景。"
+        }
+      ],
+      "reports": [
+        {
+          "id": "r4a",
+          "name": "行政结项",
+          "condition": {
+            "all": []
+          },
+          "changes": {
+            "performance": 6,
+            "transparency": -1,
+            "autonomy": -2,
+            "budget": 0
+          },
+          "title": "安全评估进入结项",
+          "body": "机构公布程序性结论。",
+          "feedback": "编辑部已收录本期报道。",
+          "delay": 0,
+          "delayedChanges": {
+            "performance": 0,
+            "transparency": 0,
+            "autonomy": 0,
+            "budget": 0
+          }
+        },
+        {
+          "id": "r4b",
+          "name": "核查说明",
+          "condition": {
+            "all": []
+          },
+          "changes": {
+            "performance": 3,
+            "transparency": 1,
+            "autonomy": 1,
+            "budget": 0
+          },
+          "title": "指控仍需核查",
+          "body": "说明已知事实和不确定性。",
+          "feedback": "编辑部已收录本期报道。",
+          "delay": 0,
+          "delayedChanges": {
+            "performance": 0,
+            "transparency": 0,
+            "autonomy": 0,
+            "budget": 0
+          }
+        },
+        {
+          "id": "r4c",
+          "name": "完整调查",
+          "condition": {
+            "all": [
+              {
+                "evidence": "intel4"
+              },
+              {
+                "evidence": "expert4"
+              }
+            ]
+          },
+          "changes": {
+            "performance": 3,
+            "transparency": 2,
+            "autonomy": 2,
+            "budget": 0
+          },
+          "title": "证据与疑问",
+          "body": "完整披露核查与评估材料。",
+          "feedback": "编辑部已收录本期报道。",
+          "delay": 0,
+          "delayedChanges": {
+            "performance": 0,
+            "transparency": 0,
+            "autonomy": 0,
+            "budget": 0
+          }
+        }
+      ],
+      "source": "虚构教学案例，所有机构、人物及数据为游戏设定。",
+      "fiction": "本事件为虚构案例，不代表现实预测。",
+      "remedy": {
+        "id": "war-remedy",
+        "name": "补充公开与更正",
+        "cost": 2,
+        "delay": 1,
+        "changes": {
+          "performance": 0,
+          "transparency": 1,
+          "autonomy": 1,
+          "budget": 0
+        },
+        "description": "补充尚未呈现的事实。"
+      }
+    },
+    {
+      "id": "platform",
+      "name": "看不见的读者",
+      "category": "数字传播",
+      "round": 5,
+      "deadline": 5,
+      "background": "公众开始质疑数字平台的信息分发规则。",
+      "task": "在截止期限前提交一份合规报道。",
+      "image": "images/event-5.webp",
+      "initialEvidence": [],
+      "evidence": [
+        {
+          "id": "data5",
+          "name": "数据审计",
+          "card": "expert",
+          "description": "数据审计梳理信息分发的规则。"
+        },
+        {
+          "id": "spending",
+          "name": "支出记录",
+          "card": "audit",
+          "description": "支出记录揭示项目预算。"
+        },
+        {
+          "id": "platform5",
+          "name": "平台调查",
+          "card": "research",
+          "description": "平台调查说明规则对阅读机会的影响。"
+        }
+      ],
+      "reports": [
+        {
+          "id": "r5a",
+          "name": "行政结项",
+          "condition": {
+            "all": []
+          },
+          "changes": {
+            "performance": 6,
+            "transparency": -2,
+            "autonomy": -1,
+            "budget": 0
+          },
+          "title": "分发项目完成",
+          "body": "项目按计划结项。",
+          "feedback": "编辑部已收录本期报道。",
+          "delay": 0,
+          "delayedChanges": {
+            "performance": 0,
+            "transparency": 0,
+            "autonomy": 0,
+            "budget": 0
+          }
+        },
+        {
+          "id": "r5b",
+          "name": "局限说明",
+          "condition": {
+            "all": []
+          },
+          "changes": {
+            "performance": 3,
+            "transparency": 1,
+            "autonomy": 0,
+            "budget": 0
+          },
+          "title": "算法的局限",
+          "body": "披露已知信息分发局限。",
+          "feedback": "编辑部已收录本期报道。",
+          "delay": 0,
+          "delayedChanges": {
+            "performance": 0,
+            "transparency": 0,
+            "autonomy": 0,
+            "budget": 0
+          }
+        },
+        {
+          "id": "r5c",
+          "name": "独立审计",
+          "condition": {
+            "all": [
+              {
+                "evidence": "data5"
+              },
+              {
+                "evidence": "platform5"
+              }
+            ]
+          },
+          "changes": {
+            "performance": 3,
+            "transparency": 2,
+            "autonomy": 1,
+            "budget": 0
+          },
+          "title": "谁决定可见性",
+          "body": "公开审计与调查发现。",
+          "feedback": "编辑部已收录本期报道。",
+          "delay": 0,
+          "delayedChanges": {
+            "performance": 0,
+            "transparency": 0,
+            "autonomy": 0,
+            "budget": 0
+          }
+        }
+      ],
+      "source": "虚构教学案例，所有机构、人物及数据为游戏设定。",
+      "fiction": "本事件为虚构案例，不代表现实预测。",
+      "remedy": {
+        "id": "platform-remedy",
+        "name": "补充公开与更正",
+        "cost": 2,
+        "delay": 1,
+        "changes": {
+          "performance": 0,
+          "transparency": 1,
+          "autonomy": 1,
+          "budget": 0
+        },
+        "description": "补充尚未呈现的事实。"
+      }
+    },
+    {
+      "id": "health",
+      "name": "谁来承担代价",
+      "category": "公共卫生",
+      "round": 6,
+      "deadline": 6,
+      "background": "公共政策争议影响普通居民的生活，编辑部必须提交终期报道。",
+      "task": "在截止期限前提交一份合规报道。",
+      "image": "images/event-6.webp",
+      "initialEvidence": [],
+      "evidence": [
+        {
+          "id": "expert6",
+          "name": "专业评估",
+          "card": "expert",
+          "description": "评估分析政策效果与不确定性。"
+        },
+        {
+          "id": "policy6",
+          "name": "政策档案",
+          "card": "policy",
+          "description": "档案记录实施过程。"
+        },
+        {
+          "id": "resident6",
+          "name": "居民记录",
+          "card": "interview",
+          "description": "居民讲述生活改变。"
+        }
+      ],
+      "reports": [
+        {
+          "id": "r6a",
+          "name": "行政结项",
+          "condition": {
+            "all": []
+          },
+          "changes": {
+            "performance": 6,
+            "transparency": -2,
+            "autonomy": -2,
+            "budget": 0
+          },
+          "title": "政策项目结项",
+          "body": "机构报告工作完成。",
+          "feedback": "编辑部已收录本期报道。",
+          "delay": 0,
+          "delayedChanges": {
+            "performance": 0,
+            "transparency": 0,
+            "autonomy": 0,
+            "budget": 0
+          }
+        },
+        {
+          "id": "r6b",
+          "name": "阶段性报告",
+          "condition": {
+            "all": []
+          },
+          "changes": {
+            "performance": 3,
+            "transparency": 1,
+            "autonomy": 1,
+            "budget": 0
+          },
+          "title": "政策仍待评估",
+          "body": "呈现当前可核实信息。",
+          "feedback": "编辑部已收录本期报道。",
+          "delay": 0,
+          "delayedChanges": {
+            "performance": 0,
+            "transparency": 0,
+            "autonomy": 0,
+            "budget": 0
+          }
+        },
+        {
+          "id": "r6c",
+          "name": "完整资料公开",
+          "condition": {
+            "all": [
+              {
+                "evidence": "expert6"
+              },
+              {
+                "any": [
+                  {
+                    "evidence": "policy6"
+                  },
+                  {
+                    "evidence": "resident6"
+                  }
+                ]
+              }
+            ]
+          },
+          "changes": {
+            "performance": 3,
+            "transparency": 2,
+            "autonomy": 2,
+            "budget": 0
+          },
+          "title": "代价由谁承担",
+          "body": "公开专业评估并结合政策或居民资料。",
+          "feedback": "编辑部已收录本期报道。",
+          "delay": 0,
+          "delayedChanges": {
+            "performance": 0,
+            "transparency": 0,
+            "autonomy": 0,
+            "budget": 0
+          }
+        }
+      ],
+      "source": "虚构教学案例，所有机构、人物及数据为游戏设定。",
+      "fiction": "本事件为虚构案例，不代表现实预测。",
+      "remedy": {
+        "id": "health-remedy",
+        "name": "补充公开与更正",
+        "cost": 2,
+        "delay": 1,
+        "changes": {
+          "performance": 0,
+          "transparency": 1,
+          "autonomy": 1,
+          "budget": 0
+        },
+        "description": "补充尚未呈现的事实。"
+      }
+    }
+  ],
+  "endings": [
+    {
+      "id": "responsible",
+      "name": "职业成功与公共责任",
+      "priority": 40,
+      "condition": {
+        "all": [
+          {
+            "metric": "performance",
+            "op": ">=",
+            "value": 32
+          },
+          {
+            "metric": "transparency",
+            "op": ">=",
+            "value": 17
+          },
+          {
+            "metric": "autonomy",
+            "op": ">=",
+            "value": 17
+          }
+        ]
+      },
+      "description": "你的工作同时获得机构认可与公众信任。"
+    },
+    {
+      "id": "model",
+      "name": "模范职员",
+      "priority": 30,
+      "condition": {
+        "metric": "performance",
+        "op": ">=",
+        "value": 32
+      },
+      "description": "你的绩效报告令人满意，社会档案仍值得回顾。"
+    },
+    {
+      "id": "unrecognized",
+      "name": "未被认可的编辑",
+      "priority": 20,
+      "condition": {
+        "metric": "transparency",
+        "op": ">=",
+        "value": 17
+      },
+      "description": "档案留下了丰富事实，但机构尚未认可你的工作。"
+    },
+    {
+      "id": "unfinished",
+      "name": "未竟的工作",
+      "priority": 0,
+      "default": true,
+      "condition": {
+        "all": []
+      },
+      "description": "有些工作已经完成，有些问题仍等待答案。"
+    }
+  ],
+  "assets": {
+    "menu": "images/menu.webp",
+    "paper": "images/paper.webp"
+  },
+  "copy": {
+    "title": "今日无异议",
+    "tagline": "每一份报道，都有签字的一刻。"
+  }
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "stage": 1,
+    "seed": 1824,
+    "groups": [
+      {
+        "time": 20,
+        "count": 6,
+        "enemy": "weighted",
+        "route": "random",
+        "spacing": 5
+      },
+      {
+        "time": 69.33333333333334,
+        "count": 6,
+        "enemy": "weighted",
+        "route": "random",
+        "spacing": 5
+      },
+      {
+        "time": 118.66666666666667,
+        "count": 6,
+        "enemy": "weighted",
+        "route": "random",
+        "spacing": 5
+      }
+    ]
+  },
+  {
+    "stage": 2,
+    "seed": 1825,
+    "groups": [
+      {
+        "time": 20,
+        "count": 7,
+        "enemy": "weighted",
+        "route": "random",
+        "spacing": 4.5
+      },
+      {
+        "time": 72,
+        "count": 7,
+        "enemy": "weighted",
+        "route": "random",
+        "spacing": 4.5
+      },
+      {
+        "time": 124,
+        "count": 6,
+        "enemy": "weighted",
+        "route": "random",
+        "spacing": 4.5
+      },
+      {
+        "time": 176,
+        "count": 6,
+        "enemy": "weighted",
+        "route": "random",
+        "spacing": 4.5
+      }
+    ]
+  },
+  {
+    "stage": 3,
+    "seed": 1826,
+    "groups": [
+      {
+        "time": 20,
+        "count": 8,
+        "enemy": "weighted",
+        "route": "random",
+        "spacing": 4
+      },
+      {
+        "time": 73.6,
+        "count": 8,
+        "enemy": "weighted",
+        "route": "random",
+        "spacing": 4
+      },
+      {
+        "time": 127.2,
+        "count": 8,
+        "enemy": "weighted",
+        "route": "random",
+        "spacing": 4
+      },
+      {
+        "time": 180.8,
+        "count": 8,
+        "enemy": "weighted",
+        "route": "random",
+        "spacing": 4
+      },
+      {
+        "time": 234.4,
+        "count": 8,
+        "enemy": "weighted",
+        "route": "random",
+        "spacing": 4
+      }
+    ]
+  }
+]

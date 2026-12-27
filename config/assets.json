@@ -1,0 +1,20 @@
+{
+  "menu": "assets/archive/menu-harbor.png",
+  "stage1": "assets/backgrounds/bg_stage_01.webp",
+  "stage2": "assets/backgrounds/bg_stage_02.webp",
+  "stage3": "assets/backgrounds/bg_stage_03.webp",
+  "win": "assets/story/classroom.png",
+  "lose": "assets/story/memory2.png",
+  "library": "assets/units/unit_library.png",
+  "press": "assets/units/unit_press.png",
+  "government": "assets/units/unit_government.png",
+  "school": "assets/units/unit_school.png",
+  "president": "assets/units/unit_president.png",
+  "propagandist": "assets/enemies/enemy_reporter.png",
+  "agent": "assets/enemies/enemy_agent.png",
+  "coordinator": "assets/enemies/enemy_coordinator.png",
+  "algorithm": "assets/enemies/enemy_algorithm.png",
+  "fx_school_attack": "assets/effects/fx_school_attack.png",
+  "fx_school_slow": "assets/effects/fx_school_slow.png",
+  "fx_coordinator_summon": "assets/effects/fx_coordinator_summon.png"
+}
