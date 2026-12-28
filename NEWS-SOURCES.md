@@ -1,0 +1,16 @@
+# 《众声之城》阶段结算新闻来源索引
+
+资料截止：2026-12-22。框架归类只供模拟对照，不表示媒体政党归属。第三幕较早政策文件用于背景；听证会仅为预告。所有标题、日期及页面内容已查阅。
+
+- **第1幕｜共和党模拟框架｜S01** 布鲁克林地区检察官办公室（2026-12-04；官方声明）：[Statement by Brooklyn DA Eric Gonzalez Following Today’s Death of Jacky Jie Cai Liang](https://www.brooklynda.org/2026/12/04/statement-by-brooklyn-da-eric-gonzalez-following-todays-death-of-jacky-jie-cai-liang/) — 布鲁克林地区检察官埃里克·冈萨雷斯就梁杰财去世发表声明。死亡确认、起诉进展与安全诉求。
+- **第1幕｜共和党模拟框架｜M03** The Guardian（2026-12-04；新闻报道（首发；次日更新））：[New York City chef dies after being beaten by youths in subway station](https://www.theguardian.com/us-news/2026/dec/04/new-york-city-chef-dies-subway-station-attack) — 纽约厨师在地铁站遭青少年殴打后去世。死亡确认与公共交通安全讨论。
+- **第1幕｜民主党模拟框架｜M01** ABC7 New York（2026-11-30；新闻采访）：[Cousin recounts Brooklyn subway attack that left chef paralyzed](https://abc7ny.com/amp/post/cousin-describes-subway-attack-left-liang-jie-chai-paralyzed/20103787/) — 表亲讲述布鲁克林地铁袭击导致厨师瘫痪。家属证言、工作经历与语言服务。
+- **第1幕｜民主党模拟框架｜N01** News 12 Brooklyn（2026-11-30；新闻报道）：[Family of subway assault victim calls for hate crime investigation after 12-year-old charged](https://brooklyn.news12.com/2026/11/30/family-of-subway-assault-victim-calls-for-hate-crime-investigation-after-12-year-old-charged/74qIh9S7hUchAVQAyxmxKA) — 地铁袭击受害者家属在12岁少年被指控后呼吁调查仇恨犯罪。家属请求调查及社区服务需求。
+- **第2幕｜共和党模拟框架｜A01** ABC News（2026-12-10；新闻报道）：[Attorney of teen suspect in Brooklyn chef's death blames victim during contentious hearing](https://abcnews.com/US/attorney-teen-suspect-brooklyn-chefs-death-blames-victim/story?id=138822352) — 布鲁克林厨师死亡案听证发生争论，涉案少年律师指责受害者。庭审争议与未成年人司法改革主张。
+- **第2幕｜共和党模拟框架｜A02** ABC7 New York（2026-12-11；采访节目）：[Up Close: The fight for justice after Jacky Liang's death](https://abc7ny.com/post/close-jacky-liang-family-seeks-tougher-juvenile-murder-laws/20143138/) — 深度访谈：梁杰财去世后的追责诉求。家属律师要求司法改革，社区代表讨论安全。
+- **第2幕｜民主党模拟框架｜J01** 美国国会三个族裔议员团体（2026-12-08；联合声明）：[Joint Tri-Caucus Statement on Jacky Liang](https://cbc.house.gov/news/documentsingle.aspx?DocumentID=3262) — 美国国会三个族裔议员团体关于梁杰财的联合声明。追责、青少年暴力干预及社区团结。
+- **第2幕｜民主党模拟框架｜M21** The New Yorker（2026-12-16；评论与分析）：[The Messy Politics of Liang Jiecai’s Killing](https://www.newyorker.com/news/the-lede/the-messy-politics-of-liang-jiecais-killing) — 梁杰财之死背后的复杂政治。社群内部意见及族裔关系。
+- **第3幕｜共和党模拟框架｜S06** 白宫（2026-12-10；行政命令说明（政策背景））：[Fact Sheet: President Donald J. Trump Establishes The National Compact to Defeat Violent Crime](https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-establishes-the-national-compact-to-defeat-violent-crime/) — 情况说明：特朗普总统建立全国打击暴力犯罪协定。联邦与州合作、司法改革范本。
+- **第3幕｜共和党模拟框架｜P18** amNewYork（2026-12-18；政治新闻（多方争议））：[Mamdani defends federal role in subway crime crackdown after Jacky Liang killing as civil rights groups condemn Trump collaboration](https://www.amny.com/news/mamdani-federal-subway-crime-crackdown-jacky-liang/) — 梁杰财遇害后曼达尼为联邦参与地铁治安行动辩护，民权团体批评与特朗普合作。联邦与地方治安协作及民权组织回应。
+- **第3幕｜民主党模拟框架｜S03** 纽约市议会（2026-12-09；官方声明（政策背景））：[Statements from Speaker Menin and Council Members on Council Actions to Support AAPI Community](https://council.nyc.gov/press/2026/12/09/3419/) — 议长梅宁及议员就支持亚太裔社区的议会行动发表声明。社区服务预算及警务资源倡议。
+- **第3幕｜民主党模拟框架｜S04** 纽约市议会（2026-12-21；政策议程公告）：[New York City Council to Hold Oversight Hearing Examining Safety in Subway System](https://council.nyc.gov/press/2026/12/21/3460/) — 纽约市议会将举行地铁系统安全监督听证会。预告地铁安全监督听证会。
